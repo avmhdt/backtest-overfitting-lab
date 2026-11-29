@@ -1,18 +1,18 @@
 # Decisions
 
-Copied at M1 from the owner's `DECISIONS.md` (recorded 2026-10-31), which overrides the spec. Agent decisions on ambiguous points follow. API keys never go in this file.
+Copied at M1 from the owner's `DECISIONS.md` (recorded 2026-10-31), which overrides the spec. Design decisions on ambiguous points follow. API keys never go in this file.
 
 ## Owner decisions that apply here
 
-- **Project:** #2 `backtest-overfitting-lab`, in the first batch with #3 `crypto-lob-alpha` and #4 `vol-surface-modeling`. Scope is all 15 projects, for researcher and developer seats, a few at a time, with no fixed date.
-- **Merging:** agents push feature branches and open PRs. PRs merge automatically once CI is green. Branch protection and auto-merge get turned on per repo once its CI exists (M1).
+- **Project:** `backtest-overfitting-lab`, developed alongside `crypto-lob-alpha` and `vol-surface-modeling`, with no fixed date.
+- **Merging:** work goes on feature branches through pull requests, which merge automatically once CI is green. Branch protection and auto-merge get turned on per repo once its CI exists (M1).
 - **GitHub:** the `gh` active account is `avmhdt`, with admin on the repo. Actions is enabled.
 - **WRDS:** no access. CRSP, Compustat, OptionMetrics and Capital IQ paths stay off.
 - **Sharadar:** Full History Bundle bought directly from Sharadar, not through Nasdaq Data Link.
   - Base URL `https://api.sharadar.com/v1.0`, key in `SHARADAR_API_KEY`, sent in the `x-api-key` header so it stays out of URLs and logs.
   - Tables `stocks` (SEP), `funds` (SFP), `fundamentals` (SF1), `tickers`, `actions`. Bulk zips with `years=full`.
   - This project's spec was rewritten on that basis.
-- **Licence:** Personal Use License. Sharadar replied in writing on 2026-10-31 that public code, aggregate results, job applications, aggregate cross-checks and hosted coding tools are allowed. Publishing stays aggregate-only, with no security-level data.
+- **Licence:** Personal Use License. Sharadar replied in writing on 2026-10-31 that public code, aggregate results and aggregate cross-checks are allowed. Publishing stays aggregate-only, with no security-level data.
 - **Money:** Sharadar is an existing subscription. Nothing else is approved for this project (USD 0).
 - **Storage:** stay on `D:`. Free space is checked at each milestone. Project data never goes on `C:` or into git.
 - **Waiting on the owner:** put the Sharadar key in `.env`.
@@ -46,7 +46,7 @@ Copied at M1 from the owner's `DECISIONS.md` (recorded 2026-10-31), which overri
 - **AC-W-02: the DSR miss is kept as a finding** (2026-11-02). The `dsr` rows of `power_check.csv` keep reporting the miss, and CI keeps the strict expected failure. The fixed-V diagnostic is post hoc and does not count toward the criterion. M5 proceeds on that basis, and the writeup must explain the cause.
 - **AC-W-07: Octave and R are approved** (2026-11-02). `bsds.m` under GNU Octave is the studentised reference for SPA and the Reality Check, and R's `StepwiseTest` for StepM. Case 2's miss is documented with its cause, the limit does not change, and no paid licence is approved.
 
-## Agent decisions
+## Design decisions
 
 - **M1, `DATA_ROOT` on Windows:** `.env.example` is fixed by the spec and sets `DATA_ROOT` to a `~` path meant for WSL. On native Windows the settings loader ignores a `DATA_ROOT` that starts with `~`, so a copied `.env` cannot put project data on `C:`.
 - **M1, study in the dev group:** `overfitlab-study` is a dev dependency of the root project, so `uv sync` followed by `uv run olab-study` works from the repo root. The published wheel still contains only `overfitlab`.
@@ -108,7 +108,7 @@ Copied at M1 from the owner's `DECISIONS.md` (recorded 2026-10-31), which overri
 - **M6, full run:** the AC-W-09 run started from `1e40df2`. Every table matched the commit except benchmark times, `case_factors` (the haircut fix) and `own_projects` (below). Rows from `sim leakage` on carry `-dirty` because `sim power` rewrote `docs/assets/power_curves.html` with its first pinned id, and nothing else in the tree had changed. The rows at `8021ed2` and `2760f4f` are a dry run made while the docs were being edited.
 - **M6, own projects:** `equity-factor-pipeline` now logs 517 trials in eight families, up from 20 in one. FR-29 evaluates each family alone, and three pass. That is a statement about each family's own search: with N = 517 the bar for `investment` rises from 0.70 to 1.02, above its Sharpe ratio of 1.00.
 - **M7, own projects:** the `equity-factor-pipeline` log moved from 517 to 613 trials between runs while it was being rebuilt, so the table and the prose that quotes it are provisional until that rebuild lands. `own_projects` now also reports each family's DSR at the project's whole trial count (`n_raw_project`, `sr0_annual_project_n`, `dsr_project_n`). These columns add to FR-29 and do not change its verdicts.
-- **M7, README:** rewritten as the research memo. The checklists stay, with their ids, under the heading "Depth" in place of "Impresses hirers", because the README is also the PyPI page. `tests/unit/test_docs.py` fails if the README or memo stops matching the committed tables.
+- **M7, README:** rewritten as the research memo. The checklists stay, with their ids, under neutral headings, because the README is also the PyPI page. `tests/unit/test_docs.py` fails if the README or memo stops matching the committed tables.
 - **M7, final run:** the M7 exit run started from `e7566b6`, after the reboot. Every table and figure matched the commit except benchmark times. The `equity-factor-pipeline` log still had 613 trials, so the README and memo numbers stand. Rows from `sim leakage` on carry `-dirty` because Plotly wrote `power_curves.html` with Windows line endings. The content was identical, and the chart is now written with `\n` endings.
 - **M7, own projects final:** the owner confirmed on 2026-11-03 that the `equity-factor-pipeline` numbers are final. Its PR 9 rebuilt the project from a fresh clone and added no trials, and regenerating `own_projects` from its merged log gives the committed table byte for byte. The README and memo no longer mark the table provisional.
 - **M7, AQR permission:** AQR's terms of use bar publishing information from its site without written consent. On 2026-11-03 AQR gave written permission to publish aggregate statistics and charts with citation, with no redistribution of its files or raw series. The owner holds the email. AQR is cited wherever its results appear, and its files stay in the git-ignored `data/raw/aqr/`.

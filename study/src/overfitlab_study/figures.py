@@ -1,4 +1,4 @@
-"""Theory figures: each answers one interview question with generated numbers (FR-37)."""
+"""Theory figures: each answers one theory-page question with generated numbers (FR-37)."""
 
 from __future__ import annotations
 
